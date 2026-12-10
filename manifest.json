@@ -1,0 +1,21 @@
+{
+  "name": "IVI | برنامه‌ریز مطالعه",
+  "short_name": "IVI",
+  "description": "برنامه مدیریت مطالعه و تحلیل پیشرفت",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1118",
+  "theme_color": "#0b1118",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
