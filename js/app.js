@@ -120,7 +120,7 @@ document.addEventListener("click",async e=>{
  const go=e.target.closest("[data-go]");if(go){navigate(go.dataset.go);return;}
  const day=e.target.closest("[data-date]");if(day){selectedDate=day.dataset.date;monthCursor=localDate(selectedDate);render();return;}
  const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action,id=b.dataset.id;
- if(a==="month-prev"||a==="month-next"){monthCursor.setDate(monthCursor.getDate()+(a==="month-prev"?-20:20));render();return;}
+ if(a==="month-prev"||a==="month-next"){monthCursor.setDate(1);monthCursor.setMonth(monthCursor.getMonth()+(a==="month-prev"?-1:1));render();return;}
  if(a==="toggle-task"){const t=await get("tasks",id);t.done=!t.done;await put("tasks",t);render();return;}
  if(a==="defer-task"){const t=await get("tasks",id);if(!t||t.done)return;const d=localDate(t.date);d.setDate(d.getDate()+1);t.date=isoFrom(d);t.deferredCount=(t.deferredCount||0)+1;t.updatedAt=Date.now();await put("tasks",t);toast("کار به روز بعد منتقل شد.");render();return;}
  if(a==="clear-date-goal"){await remove("goals",selectedDate);toast("هدف پیش‌فرض برای این روز اعمال شد.");render();return;}
@@ -143,4 +143,4 @@ document.addEventListener("submit",async e=>{
 });
 async function restoreBackup(e){const file=e.target.files?.[0];if(!file)return;if(!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟")){e.target.value="";return;}try{await importAll(JSON.parse(await file.text()));toast("بازیابی انجام شد.");await render();}catch(err){toast(err.message||"فایل معتبر نیست.");}e.target.value="";}
 await render();
-if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
+if("serviceWorker"in navigator&&location.protocol!=="file:"&&!window.Capacitor?.isNativePlatform?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));
