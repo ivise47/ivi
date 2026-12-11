@@ -1,8 +1,8 @@
 {
   "name": "ivi-android",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "private": true,
-  "description": "IVI Android packaging project",
+  "description": "IVI Study Planner for Android",
   "scripts": {
     "prepare:web": "node scripts/prepare-web.mjs",
     "android:add": "cap add android",

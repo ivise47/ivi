@@ -7,17 +7,17 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 1200,
+      "launchShowDuration": 2600,
       "launchAutoHide": true,
-      "launchFadeOutDuration": 250,
-      "backgroundColor": "#0a1119",
+      "launchFadeOutDuration": 350,
+      "backgroundColor": "#07131d",
       "androidSplashResourceName": "splash",
-      "androidScaleType": "CENTER_INSIDE",
+      "androidScaleType": "CENTER_CROP",
       "showSpinner": false
     },
     "StatusBar": {
       "style": "LIGHT",
-      "backgroundColor": "#0a1119",
+      "backgroundColor": "#07131d",
       "overlaysWebView": false
     }
   }
