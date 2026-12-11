@@ -1,29 +1,5 @@
-const CACHE_NAME = "ivi-cache-v1";
-const CORE = ["./","./index.html","./manifest.json","./css/main.css","./js/app.js","./js/core/db.js","./assets/icon.svg"];
-self.addEventListener("install",event=>{
-  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)));
-  self.skipWaiting();
-});
-self.addEventListener("activate",event=>{
-  event.waitUntil((async()=>{
-    const keys=await caches.keys();
-    await Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)));
-    await self.clients.claim();
-  })());
-});
-self.addEventListener("fetch",event=>{
-  const req=event.request;
-  if(req.method!=="GET"||new URL(req.url).origin!==self.location.origin)return;
-  event.respondWith((async()=>{
-    const cached=await caches.match(req);
-    if(cached)return cached;
-    try{
-      const response=await fetch(req);
-      if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(c=>c.put(req,copy));}
-      return response;
-    }catch{
-      if(req.mode==="navigate")return caches.match("./index.html");
-      return new Response("آفلاین هستید و این فایل هنوز ذخیره نشده است.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
-    }
-  })());
-});
+const CACHE="ivi-glass-v4";
+const CORE=["./","./index.html","./manifest.json","./css/main.css","./js/app.js","./js/core/db.js","./assets/icon.svg"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)));self.skipWaiting();});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.match(r);if(c)return c;try{const v=await fetch(r);if(v.ok)caches.open(CACHE).then(x=>x.put(r,v.clone()));return v;}catch{return r.mode==="navigate"?caches.match("./index.html"):new Response("Offline",{status:503});}})());});

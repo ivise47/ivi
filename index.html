@@ -1,64 +1,11 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1118">
-  <meta name="description" content="IVI؛ برنامه‌ریز مطالعه، ثبت جلسات و تحلیل پیشرفت">
-  <title>IVI | برنامه‌ریز مطالعه</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/main.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-page="home" aria-label="صفحه خانه">
-        <span class="brand-mark">IVI</span>
-        <span class="brand-caption">STUDY PLANNER</span>
-      </a>
-      <div class="nav-caption">فضای کاری</div>
-      <nav class="side-nav" id="sideNav">
-        <button class="nav-link active" data-page="home"><span class="nav-symbol">⌂</span>خانه</button>
-        <button class="nav-link" data-page="study"><span class="nav-symbol">◷</span>مطالعه و استراحت</button>
-        <button class="nav-link" data-page="subjects"><span class="nav-symbol">▤</span>مدیریت دروس</button>
-        <button class="nav-link" data-page="calendar"><span class="nav-symbol">▦</span>برنامه‌های آینده</button>
-        <button class="nav-link" data-page="exams"><span class="nav-symbol">✎</span>آزمون‌ها و نتایج</button>
-        <button class="nav-link" data-page="analytics"><span class="nav-symbol">⌁</span>چشم‌انداز</button>
-        <button class="nav-link" data-page="settings"><span class="nav-symbol">⚙</span>تنظیمات</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span>
-        <span>ذخیره‌سازی محلی فعال است</span>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <div>
-          <div class="eyebrow" id="todayLabel">فضای شخصی مطالعه</div>
-          <h1 id="pageTitle">خانه</h1>
-        </div>
-        <div class="top-actions">
-          <span class="offline-pill"><i></i> آفلاین‌محور</span>
-          <button class="icon-button" id="quickBackup" title="پشتیبان‌گیری" aria-label="پشتیبان‌گیری">⇩</button>
-        </div>
-      </header>
-      <div id="toast" class="toast" role="status" aria-live="polite"></div>
-      <div id="appContent"></div>
-      <footer class="app-footer">IVI <span>·</span> developed by mahdi rahimi</footer>
-    </main>
-  </div>
-
-  <nav class="mobile-nav" id="mobileNav">
-    <button class="active" data-page="home"><b>⌂</b><span>خانه</span></button>
-    <button data-page="study"><b>◷</b><span>مطالعه</span></button>
-    <button data-page="subjects"><b>▤</b><span>دروس</span></button>
-    <button data-page="calendar"><b>▦</b><span>برنامه‌ها</span></button>
-    <button data-page="analytics"><b>⌁</b><span>تحلیل</span></button>
-    <button data-page="settings"><b>⚙</b><span>بیشتر</span></button>
-  </nav>
-
-  <script type="module" src="./js/app.js"></script>
-</body>
-</html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101923"><meta name="description" content="IVI | برنامه‌ریز مطالعه و مدیریت روزانه">
+<title>IVI</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./css/main.css">
+</head><body><div class="app-shell">
+<aside class="sidebar"><a class="brand" data-page="home"><b>IVI</b><small>STUDY PLANNER</small></a><nav id="sideNav">
+<button data-page="home" class="active">⌂ <span>خانه</span></button><button data-page="calendar">▦ <span>تقویم</span></button><button data-page="analytics">⌁ <span>چشم‌انداز</span></button><button data-page="exams">✎ <span>آزمون‌ها</span></button><button data-page="settings">⚙ <span>تنظیمات</span></button></nav>
+</aside><main class="main-area"><header class="topbar"><div><small id="todayLabel"></small><h1 id="pageTitle">خانه</h1></div></header><div id="toast" class="toast"></div><div id="appContent"></div><footer>IVI · developed by mahdi rahimi</footer></main></div>
+<nav class="mobile-nav" id="mobileNav"><button data-page="home" class="active">⌂<small>خانه</small></button><button data-page="calendar">▦<small>تقویم</small></button><button data-page="analytics">⌁<small>چشم‌انداز</small></button><button data-page="exams">✎<small>آزمون</small></button><button data-page="settings">⚙<small>تنظیمات</small></button></nav>
+<script type="module" src="./js/app.js"></script></body></html>

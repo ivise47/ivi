@@ -1,15 +1,15 @@
 {
   "name": "IVI | برنامه‌ریز مطالعه",
   "short_name": "IVI",
-  "description": "برنامه مدیریت مطالعه و تحلیل پیشرفت",
+  "description": "برنامه‌ریز مطالعه و مدیریت روزانه",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1118",
-  "theme_color": "#0b1118",
+  "background_color": "#101923",
+  "theme_color": "#101923",
   "icons": [
     {
       "src": "./assets/icon.svg",
