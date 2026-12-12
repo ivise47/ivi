@@ -5,3 +5,8 @@ android/
 local.properties
 *.jks
 *.keystore
+
+# Android release signing material
+*.jks
+*.keystore
+keystore.properties

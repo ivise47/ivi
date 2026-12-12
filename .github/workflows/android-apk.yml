@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   build:
-    name: Build installable debug APK
+    name: Build signed IVI release APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -33,8 +33,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android platform
-        run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
@@ -54,16 +53,39 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Restore release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Missing GitHub Actions secret: ANDROID_KEYSTORE_BASE64" >&2
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/ivi-release.jks"
+          chmod 600 "$RUNNER_TEMP/ivi-release.jks"
+
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/ivi-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: node scripts/configure-android-signing.mjs
+
+      - name: Build signed release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
-      - name: Upload installable APK
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: IVI-3.0.1-debug-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: IVI-3.0.2-release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30

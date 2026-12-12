@@ -7,7 +7,7 @@ let gradle = fs.readFileSync(gradleFile, "utf8");
 if (!/versionCode\s+\d+/.test(gradle) || !/versionName\s+["'][^"']+["']/.test(gradle)) {
   throw new Error("Could not locate Android versionCode/versionName in build.gradle.");
 }
-gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 5");
-gradle = gradle.replace(/versionName\s+["'][^"']+["']/, 'versionName "3.0.1"');
+gradle = gradle.replace(/versionCode\s+\d+/, "versionCode 6");
+gradle = gradle.replace(/versionName\s+["'][^"']+["']/, 'versionName "3.0.2"');
 fs.writeFileSync(gradleFile, gradle, "utf8");
-console.log("Android version set to 3.0.1 (versionCode 5).");
+console.log("Android version set to 3.0.2 (versionCode 6).");
