@@ -103,3 +103,26 @@ button,.btn,.day{ -webkit-tap-highlight-color:transparent }
 /* The interface itself supplies the glass; no wallpaper image behind the cards. */
 body{background-image:radial-gradient(ellipse at 12% 4%,rgba(48,126,132,.16),transparent 36%),radial-gradient(ellipse at 88% 92%,rgba(49,104,119,.12),transparent 34%),linear-gradient(145deg,#07131d,#0b1d29 58%,#091722);background-attachment:fixed;background-size:cover}
 :root[data-theme="light"] body{background-image:radial-gradient(ellipse at 12% 4%,rgba(87,159,151,.13),transparent 36%),radial-gradient(ellipse at 88% 92%,rgba(95,151,148,.10),transparent 34%),linear-gradient(145deg,#e8f1f2,#dcebea 58%,#edf4f2)}
+
+
+/* IVI 3.0.1 — compact home controls, collapsible planning forms and dropdown stacking */
+.home-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 10px}
+.home-shortcut{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:9px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(135deg,var(--surface),var(--surface2));color:var(--text);font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.shortcut-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:rgba(86,196,213,.13);color:var(--accent2);font-size:19px}
+.shortcut-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:var(--accent);color:#06202a;font-size:10px;font-weight:700}
+.home-collapsible{margin-top:10px}
+.home-collapsible[hidden],.collapsible-form[hidden]{display:none!important}
+.collapse-trigger{margin:0}
+.collapsible-form{margin-top:15px}
+.calendar-card{position:relative;overflow:visible}
+.calendar-toolbar{align-items:center;gap:8px;margin:0 0 13px}
+.calendar-toolbar h3{flex:1;text-align:center;font-size:12px;line-height:1.9}
+.calendar-expand{display:block;margin:13px auto 0;padding:7px 15px;border:1px solid var(--line);border-radius:20px;background:var(--surface2);color:var(--accent2);font-size:10px}
+.week-day{min-height:66px}
+.calendar-task-grid>section{min-width:0}
+.calendar-task-grid form{margin-top:14px}
+.date-override-card{margin-bottom:14px}
+.analytics-filter-card{position:relative;z-index:80;overflow:visible}
+.analytics-filter-card .select-wrap{z-index:100}
+.analytics-filter-card .select-menu{z-index:300}
+@media(max-width:650px){.home-shortcuts{gap:8px}.home-shortcut{flex:1;justify-content:center;padding:8px 10px}.calendar-toolbar .btn{padding:8px 10px;min-height:36px}.calendar-toolbar h3{font-size:10px}.week-day{min-height:56px}}
