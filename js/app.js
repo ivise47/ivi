@@ -119,7 +119,7 @@ async function renderSettings(){
  <section class="card"><h3>افزودن درس</h3><form id="subjectForm"><div class="field"><label>نام درس</label><input name="name" required maxlength="50" placeholder="مثلاً ریاضی"></div><div class="field"><label>رنگ درس</label><input name="color" type="color" value="#55bfd1"></div><button class="btn primary">افزودن درس</button></form></section></div>
  <div class="section-head"><h3>درس‌های من</h3><small>${fa(subjects.length)} درس</small></div><div class="card">${subjects.length?`<div class="list">${subjects.map(s=>`<div class="item"><div class="item-main"><b><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.color||"#55bfd1"};margin-left:7px"></i>${esc(s.name)}</b></div><div class="item-actions"><input type="color" value="${s.color||"#55bfd1"}" data-color-id="${s.id}" title="تغییر رنگ"><button class="btn danger" data-action="delete-subject" data-id="${s.id}">حذف</button></div></div>`).join("")}</div>`:empty("هنوز درسی اضافه نکرده‌ای.")}</div>
  <div class="section-head"><h3>پشتیبان‌گیری و بازیابی</h3></div><div class="card"><p class="muted">از تمام درس‌ها، جلسات، تقویم، یادداشت‌ها، آزمون‌ها و تنظیمات یک فایل پشتیبان تهیه کن.</p><div class="btnrow"><button class="btn primary" data-action="backup">دریافت نسخه پشتیبان</button><label class="btn" for="restoreFile">بازیابی نسخه پشتیبان</label><input id="restoreFile" type="file" accept=".json,application/json" hidden></div></div>
- <div class="section-head"><h3>درباره IVI</h3></div><div class="card"><b>IVI · نسخه ۳.۰.۱</b><p class="muted">برنامه‌ریز مطالعه و مدیریت روزانه · توسعه‌دهنده: Mahdi Rahimi</p></div>`;
+ <div class="section-head"><h3>درباره IVI</h3></div><div class="card"><b>IVI · نسخه ۳.۰.۳</b><p class="muted">برنامه‌ریز مطالعه و مدیریت روزانه · توسعه‌دهنده: Mahdi Rahimi</p></div>`;
 }
 
 const titles={home:"خانه",calendar:"تقویم",analytics:"چشم‌انداز",exams:"آزمون‌ها",settings:"تنظیمات"};
@@ -169,7 +169,29 @@ document.addEventListener("click",async e=>{
   dateOverride=value;await put("settings",{id:"dateOverride",value});selectedDate=value;monthCursor=localDate(value);toast("تاریخ مبنا ذخیره شد.");render();return;
  }
  if(a==="reset-date-override"){await remove("settings","dateOverride");dateOverride=null;selectedDate=isoToday();monthCursor=localDate(selectedDate);toast("تاریخ دستگاه دوباره مبنا قرار گرفت.");render();return;}
- if(a==="backup"){const data=await exportAll(),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download=`ivi-backup-${isoToday()}.json`;link.click();URL.revokeObjectURL(url);toast("نسخه پشتیبان آماده شد.");return;}
+ if(a==="backup"){
+  const button=b;button.disabled=true;
+  try{
+   const data=await exportAll();
+   const json=JSON.stringify(data,null,2);
+   const fileName=`ivi-backup-${isoToday()}.json`;
+   const nativeDownload=window.Capacitor?.isNativePlatform?.()&&window.Capacitor?.Plugins?.IVIDownload;
+   if(nativeDownload?.saveToDownloads){
+    const bytes=new TextEncoder().encode(json);let binary="";
+    for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+    const base64=btoa(binary);
+    await nativeDownload.saveToDownloads({fileName,mimeType:"application/json",data:base64});
+   }else{
+    const blob=new Blob([json],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download=fileName;link.style.display="none";document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+   }
+   toast("فایل پشتیبان در پوشه دانلود شما ذخیره شد");
+  }catch(error){console.error("IVI backup failed",error);toast(error?.message?`ذخیره پشتیبان ناموفق بود: ${error.message}`:"ذخیره فایل پشتیبان انجام نشد.");}
+  finally{button.disabled=false;}
+  return;
+ }
 });
 document.addEventListener("submit",async e=>{
  const f=e.target;if(!["timerStartForm","manualForm","taskForm","noteForm","todayNoteForm","subjectForm","examForm","dateGoalForm"].includes(f.id))return;e.preventDefault();const d=new FormData(f);
@@ -185,5 +207,7 @@ async function restoreBackup(e){const file=e.target.files?.[0];if(!file)return;i
 const savedDateOverride=await get("settings","dateOverride");dateOverride=savedDateOverride?.value||null;selectedDate=isoToday();monthCursor=localDate(selectedDate);
 await render();
 document.documentElement.classList.add("app-ready");
-try{const splash=window.Capacitor?.Plugins?.SplashScreen;if(splash?.hide)await splash.hide();}catch(error){console.warn("Splash screen hide was deferred to the native timeout.",error);}
+const inAppSplash=document.getElementById("iviSplash");
+if(inAppSplash){inAppSplash.classList.add("is-hiding");inAppSplash.addEventListener("transitionend",()=>inAppSplash.remove(),{once:true});}
+try{const splash=window.Capacitor?.Plugins?.SplashScreen;if(splash?.hide)await splash.hide();}catch(error){console.warn("Native splash handoff completed by its configured timeout.",error);}
 if("serviceWorker"in navigator&&location.protocol!=="file:"&&!window.Capacitor?.isNativePlatform?.())window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(console.warn));

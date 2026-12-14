@@ -47,6 +47,9 @@ jobs:
       - name: Set Android app version
         run: npm run android:version
 
+      - name: Install native Downloads integration
+        run: node scripts/install-android-download-plugin.mjs
+
       - name: Generate IVI app icon and splash assets
         run: npx capacitor-assets generate --android --assetPath resources --iconBackgroundColor "#0a1722" --iconBackgroundColorDark "#0a1722" --splashBackgroundColor "#07131d" --splashBackgroundColorDark "#07131d"
 
@@ -74,11 +77,6 @@ jobs:
 
       - name: Build signed release APK
         working-directory: android
-        env:
-          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/ivi-release.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease
@@ -90,7 +88,7 @@ jobs:
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: IVI-3.0.2-release-APK
+          name: IVI-3.0.3-release-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30

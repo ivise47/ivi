@@ -155,3 +155,42 @@ body{background-image:radial-gradient(ellipse at 12% 4%,rgba(48,126,132,.16),tra
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* IVI 3.0.3: stable page header, compact responsive charts and app startup. */
+html,body{max-width:100%;overflow-x:hidden}
+.app-shell,.main-area,#appContent,.grid2,.grid3,.card,.glass{min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:250;
+  margin:-30px -38px 22px;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 38px 14px;
+  min-height:68px;
+  border-bottom:1px solid var(--line);
+}
+.chart{display:flex;width:100%;max-width:100%;min-width:0;gap:clamp(1px,.55vw,8px);overflow:hidden;}
+.barcol{flex:1 1 0;min-width:0;max-width:100%;}
+.barlabel,.barvalue{max-width:100%;font-size:clamp(6px,.68vw,9px);overflow:hidden;text-overflow:clip;}
+.bar{max-width:75%;flex:0 1 30px;}
+.ivi-splash{
+ position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(55,145,158,.20),transparent 42%),#07131d;
+ color:#edf5f8;opacity:1;visibility:visible;transition:opacity .38s ease,visibility .38s ease;
+}
+.ivi-splash.is-hiding{opacity:0;visibility:hidden;pointer-events:none}
+.ivi-splash-orbit{width:112px;height:112px;border:1px solid rgba(86,196,213,.38);border-radius:34px;display:grid;place-items:center;position:relative;box-shadow:0 0 0 12px rgba(86,196,213,.045),0 0 55px rgba(48,157,174,.15);animation:splashFloat 2.2s ease-in-out infinite}
+.ivi-splash-orbit:before,.ivi-splash-orbit:after{content:"";position:absolute;border:1px solid rgba(86,196,213,.22);border-radius:50%;inset:-13px;transform:rotate(-25deg) scaleX(1.25)}
+.ivi-splash-orbit:after{inset:-22px;transform:rotate(55deg) scaleX(1.22);opacity:.55}
+.ivi-splash-orbit span{font:800 42px Arial,sans-serif;letter-spacing:5px;color:#75d6df;text-shadow:0 0 24px rgba(86,196,213,.3);padding-left:5px}
+.ivi-splash-title{margin-top:30px;font:700 19px Arial,sans-serif;letter-spacing:7px;padding-left:7px}
+.ivi-splash-subtitle{margin-top:8px;font:10px Arial,sans-serif;letter-spacing:3px;color:#8daab6}
+.ivi-splash-track{width:112px;height:2px;margin-top:35px;background:rgba(143,190,201,.16);border-radius:4px;overflow:hidden}
+.ivi-splash-track i{display:block;width:38%;height:100%;background:#56c4d5;border-radius:4px;animation:splashLoad 1.15s ease-in-out infinite}
+@keyframes splashLoad{0%{transform:translateX(-120%)}100%{transform:translateX(300%)}}
+@keyframes splashFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(min-width:651px) and (max-width:900px){.topbar{margin:-24px -24px 22px;padding:12px 24px 14px}}
+@media(max-width:650px){
+ .topbar{margin:-20px -14px 20px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 12px;min-height:62px}
+ .chart{gap:1px;padding-left:1px;padding-right:1px}
+ .barlabel,.barvalue{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){.ivi-splash-orbit,.ivi-splash-track i{animation:none}}
