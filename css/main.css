@@ -194,3 +194,31 @@ html,body{max-width:100%;overflow-x:hidden}
  .barlabel,.barvalue{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.ivi-splash-orbit,.ivi-splash-track i{animation:none}}
+
+/* IVI 3.0.3 follow-up: true sticky page title, visible daily chart bars and project link. */
+.main-area{padding-top:0}
+.topbar{
+  position:sticky;top:0;z-index:250;
+  margin:0 -38px 22px;
+  padding:18px 38px 14px;
+  min-height:68px;
+  background:rgba(7,19,29,.97);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 22px rgba(0,0,0,.08);
+}
+:root[data-theme="light"] .topbar{background:rgba(232,241,242,.98)}
+.chart.analytics-daily-chart{align-items:stretch;overflow:hidden;height:180px;padding:12px 3px 0;gap:clamp(1px,.45vw,6px)}
+.analytics-daily-chart .barcol{height:100%;flex:1 1 0;min-width:0;max-width:none;gap:5px;justify-content:flex-end;overflow:hidden}
+.analytics-daily-chart .bar{display:block;flex:0 0 auto;width:min(22px,72%);max-width:72%;min-height:2px;height:auto;border-radius:6px 6px 2px 2px;box-shadow:0 0 9px rgba(112,210,208,.12)}
+.analytics-daily-chart .barvalue{height:13px;line-height:13px;font-size:clamp(6px,.65vw,9px);overflow:visible;text-align:center}
+.analytics-daily-chart .barlabel{height:13px;line-height:13px;font-size:clamp(6px,.65vw,9px);text-align:center;overflow:hidden}
+.about-github-link{display:inline-flex;align-items:center;gap:9px;margin-top:8px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;color:var(--accent2);background:var(--surface2);text-decoration:none;font-size:12px;transition:background .18s,border-color .18s}
+.about-github-link:hover{background:var(--surface);border-color:var(--accent)}
+@media(max-width:900px){.topbar{margin:0 -24px 20px;padding:16px 24px 13px}}
+@media(max-width:650px){
+ .main-area{padding-top:0}
+ .topbar{top:0;margin:0 -14px 18px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 12px;min-height:62px}
+ .chart.analytics-daily-chart{gap:1px;padding-left:1px;padding-right:1px}
+ .analytics-daily-chart .bar{width:min(14px,70%)}
+ .analytics-daily-chart .barvalue,.analytics-daily-chart .barlabel{font-size:7px}
+}
