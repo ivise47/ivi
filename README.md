@@ -1,44 +1,63 @@
-# IVI — برنامه‌ریز مطالعه
+# IVI – Personal Study Planner
 
-**IVI** یک برنامه‌ریز مطالعه و مدیریت روزانه است که کمک می‌کند برنامه‌ریزی، ثبت فعالیت‌ها و بررسی روند پیشرفت تحصیلی را در یک محیط ساده و یکپارچه انجام دهید.
+**IVI** is a personal study planner designed to help you organize your daily schedule, track study sessions, manage tasks, and monitor your academic progress.
 
-**نسخه فعلی: ۳.۰.۳**
+**Current Version: 3.0.3**
 
-## بخش‌های برنامه
+## Features
 
-### خانه
-نمای کلی روز، هدف مطالعه، ثبت زمان مطالعه و استراحت به‌صورت دستی یا با تایمر، تایم‌لاین فعالیت‌ها، کارهای روزانه و یادداشت‌ها.
+### Home
+- Daily study goals and progress.
+- Study and break tracking with timer or manual entry.
+- Daily activity timeline.
+- Tasks and notes for the current day.
 
-### تقویم شمسی
-برنامه‌ریزی روزانه و مشاهده تقویم در نمای هفتگی یا ماهانه، همراه با هدف روزانه، کارها و یادداشت‌های هر روز.
+### Persian Calendar
+- Weekly and monthly calendar views.
+- Daily goals and schedules.
+- Task priorities, categories, and notes.
 
-### چشم‌انداز
-مشاهده آمار و روند مطالعه، بررسی زمان صرف‌شده برای درس‌ها و فعالیت‌ها و مرور عملکرد در بازه‌های زمانی مختلف.
+### Overview
+- Study statistics across selected time periods.
+- Daily study duration.
+- Subject and activity breakdown.
+- Study-to-break ratio and test statistics.
 
-### آزمون‌ها
-ثبت درصد هر درس و مشاهده سوابق و روند نتایج آزمون‌ها.
+### Tests
+- Enter test percentages for each subject.
+- Review previous results and track performance over time.
 
-### تنظیمات
-شخصی‌سازی برنامه، انتخاب حالت روشن یا تاریک، تعیین هدف روزانه، مدیریت درس‌ها و تهیه نسخه پشتیبان یا بازیابی اطلاعات.
+### Settings
+- Light and dark themes.
+- Daily study goal configuration.
+- Subject management and custom colors.
+- Manual date configuration.
+- Data backup and restore.
 
-## دریافت و استفاده
+## Getting Started
 
-وب‌اپ IVI از طریق نشانی زیر در دسترس است:
+You can use IVI directly through your browser:
 
-[اجرای IVI در مرورگر](https://ivise47.github.io/ivi/)
+**[Open IVI Web App](https://ivise47.github.io/ivi/)**
 
-برای استفاده روی گوشی نیز می‌توانید وب‌اپ را در مرورگر باز کنید و در صورت پشتیبانی مرورگر، آن را به صفحه اصلی اضافه کنید. نسخه اندروید نیز از طریق بخش Releases مخزن در دسترس قرار می‌گیرد.
+To use IVI on your phone, open the web app in a supported browser and use the browser's **Add to Home Screen** option when available.
 
-[مشاهده نسخه‌های منتشرشده (Releases)](https://github.com/ivise47/ivi/releases)
+You can also find Android releases on the GitHub Releases page:
 
-## اطلاعات و پشتیبان‌گیری
+**[Download Android Releases](https://github.com/ivise47/ivi/releases)**
 
-اطلاعات برنامه روی همان دستگاه و مرورگری که از آن استفاده می‌کنید ذخیره می‌شوند. برای جلوگیری از دست رفتن اطلاعات هنگام تعویض دستگاه یا مرورگر، از بخش تنظیمات برنامه به‌صورت دوره‌ای فایل پشتیبان تهیه کنید و آن را در محل امنی نگه دارید.
+## Data & Privacy
 
-## پروژه
+IVI stores your information locally on the device and browser you use. Your data is not dependent on a personal server.
 
-[مخزن IVI در GitHub](https://github.com/ivise47/ivi)
+For transferring your information or keeping a backup, use the backup and restore options available in the app settings.
 
-**IVI**  
-برنامه‌ریز مطالعه و مدیریت روزانه  
-توسعه‌دهنده: Mahdi Rahimi
+## Links
+
+- **Web App:** https://ivise47.github.io/ivi/
+- **GitHub Repository:** https://github.com/ivise47/ivi
+- **Releases:** https://github.com/ivise47/ivi/releases
+
+---
+
+ایوی یک برنامه‌ریز شخصی مطالعه برای مدیریت برنامه روزانه، ثبت فعالیت‌ها و بررسی روند پیشرفت تحصیلی است.
